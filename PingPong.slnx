@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PingPong.Api/PingPong.Api.csproj" />
+  <Project Path="PingPong.Test/PingPong.Test.csproj" />
+</Solution>
