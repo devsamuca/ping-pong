@@ -7,7 +7,7 @@ public static class PingPongEndpoints
 {
     public static void MapPingPongEndpoints(this WebApplication app)
     {
-        var pingPongGroup = app.MapGroup("/pingpong")
+        var pingPongGroup = app.MapGroup("/")
             .WithTags("PingPong");
 
         pingPongGroup.MapGet("/ping", () =>
