@@ -13,10 +13,10 @@ API minimalista em **ASP.NET Core (.NET 10)** que responde a um `ping` com um `p
 - **Configuração organizada** em extension methods (`ConfigureBuilder` / `ConfigureApp`), o que deixa o `Program.cs` com poucas linhas
 - **Swagger / OpenAPI** com Swashbuckle para documentar e testar a API
 - **Erros padronizados** com `ProblemDetails` (RFC 9457), `UseExceptionHandler` e `UseStatusCodePages`
-- **CORS restrito** a requisições `GET` e aos cabeçalhos `Accept` e `Content-Type`
+- **CORS** aberto a qualquer origem, mas só para requisições `GET` e os cabeçalhos `Accept` e `Content-Type`
 - **Respostas tipadas** com `record` (`PingResponse`)
 - **CI** com GitHub Actions: restore, build e test a cada push ou pull request na `main`
-- **Projeto de testes** com xUnit e Coverlet
+- **Testes de integração** com xUnit e `WebApplicationFactory`, cobrindo o endpoint, o Swagger, o CORS e as respostas de erro
 
 ## 🧱 Estrutura
 
@@ -28,15 +28,15 @@ ping-pong/
 │   ├── Endpoints/                 # Definição das rotas
 │   ├── Responses/                 # Contratos de resposta
 │   └── Program.cs
-├── PingPong.Test/                 # Testes (xUnit)
+├── PingPong.Test/                 # Testes de integração (xUnit)
 └── PingPong.slnx
 ```
 
 ## 🔌 Endpoint
 
-| Método | Rota    | Descrição                                                        |
-|--------|---------|------------------------------------------------------------------|
-| GET    | `/ping` | Retorna `Pong!`, o tempo de processamento e a data da requisição |
+| Método | Rota    | Descrição                                                                  |
+|--------|---------|----------------------------------------------------------------------------|
+| GET    | `/ping` | Retorna `Pong!`, um tempo em milissegundos e a data e hora da requisição |
 
 **Exemplo de resposta**
 
@@ -44,9 +44,11 @@ ping-pong/
 {
   "message": "Pong!",
   "elapsedTime": 0,
-  "requestDate": "2026-12-08T10:30:00.000-03:00"
+  "requestDate": "2026-12-08T10:30:00.1234567-03:00"
 }
 ```
+
+O `elapsedTime` é medido com `Stopwatch` dentro do handler e quase sempre vale `0`, porque o endpoint faz muito pouco trabalho. O `requestDate` usa o horário local do servidor, com o fuso.
 
 ## 🚀 Como executar
 
